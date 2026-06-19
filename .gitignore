@@ -1,0 +1,9 @@
+*.crx
+*.pem
+*.zip
+*.mhtml
+*.png
+*.jpg
+*.cookies.txt
+.chrome-profile-verify
+test/

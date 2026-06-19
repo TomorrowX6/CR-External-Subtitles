@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "CR External Subtitles",
+  "version": "0.2.0",
+  "description": "Crunchyroll external subtitles via OpenSubtitles and ASSRT, with manual search, AI matching, live styling and custom fonts.",
+  "permissions": [
+    "storage",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "https://www.crunchyroll.com/*",
+    "https://*.crunchyroll.com/*",
+    "https://*.assrt.net/*",
+    "http://*.assrt.net/*",
+    "https://assrt.net/*",
+    "http://assrt.net/*",
+    "https://api.makedie.me/*",
+    "https://api.opensubtitles.com/*",
+    "https://vip-api.opensubtitles.com/*",
+    "https://www.opensubtitles.com/*",
+    "https://*.opensubtitles.com/*",
+    "https://ds.000.moe/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.crunchyroll.com/*",
+        "https://*.crunchyroll.com/*"
+      ],
+      "js": [
+        "src/content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "action": {
+    "default_title": "CR External Subtitles",
+    "default_popup": "src/popup.html"
+  },
+  "options_page": "src/options.html"
+}

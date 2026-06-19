@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CR 外挂字幕设置</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, "Microsoft YaHei", sans-serif;
+        background: #f6f7fb;
+        color: #111827;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 28px 18px 36px;
+      }
+      h1 {
+        font-size: 22px;
+        margin: 0 0 18px;
+      }
+      section {
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        padding: 18px;
+        margin-bottom: 16px;
+      }
+      h2 {
+        font-size: 16px;
+        margin: 0 0 14px;
+      }
+      label {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 14px 0 6px;
+      }
+      input[type="text"],
+      input[type="password"],
+      select {
+        width: 100%;
+        height: 36px;
+        box-sizing: border-box;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        padding: 0 10px;
+        font-size: 14px;
+      }
+      .checks {
+        display: grid;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .check {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        margin-top: 18px;
+      }
+      button {
+        height: 36px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        background: #fff;
+        padding: 0 12px;
+        cursor: pointer;
+      }
+      button.primary {
+        background: #2563eb;
+        border-color: #2563eb;
+        color: #fff;
+      }
+      .status {
+        color: #2563eb;
+        font-size: 13px;
+      }
+      .hint {
+        margin-top: 8px;
+        color: #64748b;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>CR 外挂字幕设置</h1>
+
+      <section>
+        <h2>射手网 API</h2>
+        <label class="check"><input id="assrtEnabled" type="checkbox" /> 启用射手网</label>
+        <label for="assrtToken">Token</label>
+        <input id="assrtToken" type="password" autocomplete="off" />
+        <label for="assrtBaseUrl">主接口地址</label>
+        <input id="assrtBaseUrl" type="text" />
+        <label for="assrtMirrorBaseUrl">备用接口地址</label>
+        <input id="assrtMirrorBaseUrl" type="text" />
+        <div class="actions">
+          <button id="quota">测试配额</button>
+          <span class="status" id="quotaStatus"></span>
+        </div>
+      </section>
+
+      <section>
+        <h2>OpenSubtitles API</h2>
+        <label class="check"><input id="opensubtitlesEnabled" type="checkbox" /> 启用 OpenSubtitles</label>
+        <label for="opensubtitlesApiKey">API Key</label>
+        <input id="opensubtitlesApiKey" type="password" autocomplete="off" />
+        <label for="opensubtitlesBaseUrl">接口地址</label>
+        <input id="opensubtitlesBaseUrl" type="text" />
+        <label for="opensubtitlesJwt">JWT（可选，用于提高下载配额）</label>
+        <input id="opensubtitlesJwt" type="password" autocomplete="off" />
+        <label for="opensubtitlesUserAgent">User-Agent</label>
+        <input id="opensubtitlesUserAgent" type="text" />
+        <label for="opensubtitlesLanguages">语言优先级</label>
+        <input id="opensubtitlesLanguages" type="text" />
+        <label for="opensubtitlesSubFormat">下载格式</label>
+        <input id="opensubtitlesSubFormat" type="text" />
+        <label for="subtitleSourcePriority">字幕源优先级</label>
+        <select id="subtitleSourcePriority">
+          <option value="opensubtitles,assrt">OpenSubtitles 优先，失败再用射手网</option>
+          <option value="assrt,opensubtitles">射手网优先，失败再用 OpenSubtitles</option>
+          <option value="opensubtitles">只使用 OpenSubtitles</option>
+          <option value="assrt">只使用射手网</option>
+        </select>
+        <div class="actions">
+          <button id="opensubtitlesTest">测试 OpenSubtitles</button>
+          <span class="status" id="opensubtitlesStatus"></span>
+        </div>
+        <div class="hint">语言使用 OpenSubtitles 代码，例如 en, zh-CN, zh-TW。下载默认返回 UTF-8 SRT。</div>
+      </section>
+
+      <section>
+        <h2>AI 匹配</h2>
+        <label for="aiBaseUrl">OpenAI 兼容接口地址</label>
+        <input id="aiBaseUrl" type="text" />
+        <label for="aiApiKey">API Key</label>
+        <input id="aiApiKey" type="password" autocomplete="off" />
+        <label for="aiModel">模型</label>
+        <input id="aiModel" type="text" />
+      </section>
+
+      <section>
+        <h2>字幕样式与字体</h2>
+        <div class="hint">
+          字幕的字号、颜色、描边、背景、位置、粗细以及自定义字体导入，都在播放页字幕工具条的
+          “样式” 面板里实时调整（所见即所得）。设置全局生效并自动保存。导入的字体文件（TTF / OTF /
+          WOFF / WOFF2）保存在本机扩展存储中。
+        </div>
+      </section>
+
+      <section>
+        <h2>播放行为</h2>
+        <div class="checks">
+          <label class="check"><input id="aiEnabled" type="checkbox" /> 启用 AI 匹配</label>
+          <label class="check"><input id="autoDisableNativeCaptions" type="checkbox" /> 自动关闭 CR 内置字幕</label>
+          <label class="check"><input id="autoLoadBestMatch" type="checkbox" /> 高置信度时自动加载字幕</label>
+        </div>
+        <div class="actions">
+          <button class="primary" id="save">保存设置</button>
+          <button id="reset">恢复默认</button>
+          <span class="status" id="saveStatus"></span>
+        </div>
+        <div class="hint">密钥只保存在本机 Chrome 扩展存储中；这个本地开发版没有做云同步。</div>
+      </section>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>

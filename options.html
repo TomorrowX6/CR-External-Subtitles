@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>Crunchyroll 中文字幕 - 设置</title>
+  <style>
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #14141c;
+      color: #e8e8ea;
+      max-width: 560px;
+      margin: 32px auto;
+      padding: 0 16px;
+      font-size: 14px;
+    }
+    h1 { font-size: 20px; color: #f47521; }
+    h2 { font-size: 15px; margin: 0 0 8px; }
+    .card { background: #1c1c28; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+    label { display: block; margin: 8px 0; cursor: pointer; }
+    input[type="text"], input[type="password"] {
+      width: 100%; box-sizing: border-box; background: #14141c; color: #e8e8ea;
+      border: 1px solid #3a3a4c; border-radius: 4px; padding: 8px; margin-top: 4px;
+    }
+    button {
+      background: #f47521; color: #14141c; font-weight: 700; border: none;
+      border-radius: 4px; padding: 8px 20px; cursor: pointer; margin-top: 12px; font-size: 14px;
+    }
+    button:hover { background: #ff8f3f; }
+    button.secondary { background: #2a2a38; color: #e8e8ea; font-weight: 400; }
+    .status { margin-top: 10px; min-height: 18px; }
+    .status.ok { color: #7ade8e; }
+    .status.err { color: #ff8f8f; }
+    .muted { color: #9a9aa5; font-size: 13px; }
+    a { color: #f47521; }
+  </style>
+</head>
+<body>
+  <h1>Crunchyroll 中文字幕</h1>
+  <p class="muted">主源 assrt（需 token），兜底 OpenSubtitles（需 API Key + 账号）。播放页右上角「中」按钮打开面板。</p>
+
+  <div class="card">
+    <h2>API 密钥</h2>
+    <label>assrt token（主源，<a href="https://assrt.net/usercp.php" target="_blank">用户面板获取</a>）
+      <input type="password" id="assrtToken" autocomplete="off">
+    </label>
+    <label>OpenSubtitles API Key（兜底源，可留空）
+      <input type="password" id="osKey" autocomplete="off">
+    </label>
+    <button id="saveKeys">保存</button>
+    <div class="status" id="keyStatus"></div>
+  </div>
+
+  <div class="card">
+    <h2>OpenSubtitles 账号（兜底下载时需要）</h2>
+    <div id="loggedOut">
+      <label>用户名<input type="text" id="username" autocomplete="username"></label>
+      <label>密码<input type="password" id="password" autocomplete="current-password"></label>
+      <button id="loginBtn">登录</button>
+    </div>
+    <div id="loggedIn" style="display:none">
+      <p>已登录：<b id="userName"></b> <span id="userLevel" class="muted"></span></p>
+      <p id="quotaLine" class="muted"></p>
+      <button id="logoutBtn" class="secondary">退出登录</button>
+    </div>
+    <div class="status" id="loginStatus"></div>
+  </div>
+
+  <div class="card">
+    <h2>主源</h2>
+    <label><input type="radio" name="primary" value="assrt" checked> assrt（射手网伪）</label>
+    <label><input type="radio" name="primary" value="os"> OpenSubtitles</label>
+    <p class="muted">主源未命中时自动回退另一个源。</p>
+  </div>
+
+  <div class="card">
+    <h2>语言偏好</h2>
+    <label><input type="radio" name="langs" value="zh-cn,zh-tw,ze" checked> 简体优先</label>
+    <label><input type="radio" name="langs" value="zh-tw,zh-cn,ze"> 繁体优先</label>
+    <label><input type="radio" name="langs" value="zh-cn"> 仅简体</label>
+    <label><input type="radio" name="langs" value="zh-tw"> 仅繁体</label>
+  </div>
+
+  <div class="card">
+    <h2>播放行为</h2>
+    <label><input type="checkbox" id="autoNativeOff" checked> 字幕加载成功后自动关闭内置字幕</label>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

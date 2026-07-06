@@ -1,0 +1,238 @@
+/* Crunchyroll 中文字幕：叠加层与控制面板样式 */
+
+.ccs-root {
+  --ccs-fs: 24px;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2147483000;
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+
+/* ---------- 字幕叠加层 ---------- */
+
+.ccs-overlay {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: var(--ccs-bottom, 7%);
+  max-width: 86%;
+  text-align: center;
+  pointer-events: none;
+  font-size: var(--ccs-fs);
+  line-height: 1.35;
+  font-weight: 600;
+  color: #fff;
+  text-shadow:
+    0 0 4px #000,
+    2px 2px 2px rgba(0, 0, 0, 0.9),
+    -1px -1px 2px rgba(0, 0, 0, 0.9),
+    1px -1px 2px rgba(0, 0, 0, 0.9),
+    -1px 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+/* ---------- 悬浮按钮 ---------- */
+
+.ccs-fab {
+  position: absolute;
+  top: 64px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(20, 20, 28, 0.85);
+  color: #f47521;
+  border: 1px solid rgba(244, 117, 33, 0.6);
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  pointer-events: auto;
+  opacity: 0;
+  transition: opacity 0.25s;
+  user-select: none;
+}
+
+.ccs-root.ccs-cursor-active .ccs-fab,
+.ccs-fab:hover {
+  opacity: 0.92;
+}
+
+/* 全屏时隐藏悬浮球与面板 */
+.ccs-root.ccs-fullscreen .ccs-fab,
+.ccs-root.ccs-fullscreen .ccs-panel {
+  display: none !important;
+}
+
+/* ---------- 控制面板 ---------- */
+
+.ccs-panel {
+  position: absolute;
+  top: 108px;
+  right: 16px;
+  width: 340px;
+  max-height: 60vh;
+  overflow-y: auto;
+  background: rgba(18, 18, 26, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 10px;
+  pointer-events: auto;
+  color: #e8e8ea;
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ccs-hidden {
+  display: none !important;
+}
+
+.ccs-status {
+  color: #ffb27a;
+  min-height: 16px;
+  word-break: break-all;
+}
+
+.ccs-status.ccs-ok {
+  color: #7ade8e;
+}
+
+.ccs-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ccs-row label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.ccs-label {
+  color: #9a9aa5;
+}
+
+.ccs-btn {
+  background: #2a2a38;
+  color: #e8e8ea;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ccs-btn:hover {
+  background: #3a3a4c;
+}
+
+.ccs-query {
+  flex: 1;
+  min-width: 100px;
+}
+
+.ccs-query,
+.ccs-ep {
+  background: #1e1e2a;
+  color: #e8e8ea;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+  padding: 3px 6px;
+  font-size: 12px;
+}
+
+.ccs-ep {
+  width: 40px;
+}
+
+.ccs-offset {
+  min-width: 44px;
+  text-align: center;
+  color: #ffb27a;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 搜索结果列表 ---------- */
+
+.ccs-list {
+  max-height: 180px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ccs-list:empty {
+  display: none;
+}
+
+.ccs-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.ccs-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.ccs-item-active {
+  background: rgba(244, 117, 33, 0.2);
+  outline: 1px solid rgba(244, 117, 33, 0.5);
+}
+
+.ccs-tag {
+  flex-shrink: 0;
+  background: #f47521;
+  color: #14141c;
+  border-radius: 3px;
+  padding: 0 4px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ccs-src {
+  flex-shrink: 0;
+  color: #9a9aa5;
+  border: 1px solid #3a3a4c;
+  border-radius: 3px;
+  padding: 0 3px;
+  font-size: 10px;
+}
+
+.ccs-src-assrt {
+  color: #7ade8e;
+  border-color: rgba(122, 222, 142, 0.4);
+}
+
+.ccs-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ccs-info {
+  flex-shrink: 0;
+  color: #9a9aa5;
+  font-size: 11px;
+}
+
+.ccs-login-hint {
+  color: #ff8f8f;
+}
+
+.ccs-login-hint a {
+  color: #f47521;
+}

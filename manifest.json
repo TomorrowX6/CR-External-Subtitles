@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Crunchyroll 中文字幕 (OpenSubtitles)",
+  "version": "1.2.0",
+  "description": "在 Crunchyroll 播放器叠加中文字幕（射手网伪/assrt 为主源，OpenSubtitles 兜底）：自动匹配当前剧集，并可切换到无字幕(clean)视频流关闭内置硬字幕",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://*.opensubtitles.com/*",
+    "https://*.assrt.net/*",
+    "http://*.assrt.net/*",
+    "https://*.makedie.me/*",
+    "http://*.makedie.me/*",
+    "https://graphql.anilist.co/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Crunchyroll 中文字幕 - 设置"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.crunchyroll.com/*"],
+      "js": ["src/page-bridge.js"],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://www.crunchyroll.com/*"],
+      "js": ["src/subtitle-parser.js", "src/player.js"],
+      "css": ["src/player.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
